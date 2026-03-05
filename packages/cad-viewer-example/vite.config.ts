@@ -20,11 +20,16 @@ export default defineConfig(({ command, mode }) => {
     viteStaticCopy({
       targets: [
         {
-          src: './node_modules/@mlightcad/data-model/dist/dxf-parser-worker.js',
+          // Prefer workspace layout first, then regular hoisted layout.
+          src: './node_modules/{@mlightcad/cad-simple-viewer/node_modules/@mlightcad/data-model/dist/dxf-parser-worker.js,@mlightcad/data-model/dist/dxf-parser-worker.js}',
           dest: 'assets'
         },
         {
-          src: './node_modules/@mlightcad/cad-simple-viewer/dist/*-worker.js',
+          src: './node_modules/{@mlightcad/cad-simple-viewer/node_modules/@mlightcad/libredwg-converter/dist/libredwg-parser-worker.js,@mlightcad/libredwg-converter/dist/libredwg-parser-worker.js}',
+          dest: 'assets'
+        },
+        {
+          src: './node_modules/{@mlightcad/cad-simple-viewer/node_modules/@mlightcad/mtext-renderer/dist/mtext-renderer-worker.js,@mlightcad/mtext-renderer/dist/mtext-renderer-worker.js}',
           dest: 'assets'
         }
       ]

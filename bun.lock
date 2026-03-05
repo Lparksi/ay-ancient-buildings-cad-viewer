@@ -57,14 +57,6 @@
         "three": "^0.172.0",
       },
     },
-    "packages/cad-simple-viewer-example": {
-      "name": "@mlightcad/cad-simple-viewer-example",
-      "version": "1.4.10",
-      "dependencies": {
-        "@mlightcad/cad-simple-viewer": "workspace:*",
-        "@mlightcad/data-model": "^1.7.3",
-      },
-    },
     "packages/cad-viewer": {
       "name": "@mlightcad/cad-viewer",
       "version": "1.4.10",
@@ -122,7 +114,6 @@
       "name": "@mlightcad/cad-viewer-examples",
       "version": "1.4.10",
       "devDependencies": {
-        "@mlightcad/cad-simple-viewer-example": "workspace:*",
         "@mlightcad/cad-viewer-example": "workspace:*",
         "@types/fs-extra": "^11.0.4",
         "fs-extra": "^11.3.4",
@@ -610,8 +601,6 @@
     "@microsoft/tsdoc-config": ["@microsoft/tsdoc-config@0.17.1", "", { "dependencies": { "@microsoft/tsdoc": "0.15.1", "ajv": "8.12.0", "jju": "1.4.0", "resolve": "1.22.10" } }, "sha512-UtjIFe0C6oYgTnad4q1QP4qXwLhe6tIpNTRStJ2RZEPIkqQPREAwE5spzVxsdn9UaEMUqhh0AqSx3X4nWAKXWw=="],
 
     "@mlightcad/cad-simple-viewer": ["@mlightcad/cad-simple-viewer@workspace:packages/cad-simple-viewer"],
-
-    "@mlightcad/cad-simple-viewer-example": ["@mlightcad/cad-simple-viewer-example@workspace:packages/cad-simple-viewer-example"],
 
     "@mlightcad/cad-viewer": ["@mlightcad/cad-viewer@workspace:packages/cad-viewer"],
 
