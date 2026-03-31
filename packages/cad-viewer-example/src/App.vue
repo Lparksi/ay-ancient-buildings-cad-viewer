@@ -1,7 +1,7 @@
 <template>
   <div id="app-root">
     <!-- Upload screen when no file is selected -->
-    <div v-if="!store.selectedFile" class="upload-screen">
+    <div v-if="!store.selectedFile && !queryFileUrl" class="upload-screen">
       <FileUpload @file-select="handleFileSelect" />
     </div>
 
@@ -9,7 +9,8 @@
     <div v-else>
       <MlCadViewer
         locale="default"
-        :local-file="store.selectedFile"
+        :local-file="store.selectedFile ?? undefined"
+        :url="queryFileUrl"
         :mode="selectedMode"
         @create="initialize"
         base-url="https://cdn.jsdelivr.net/gh/mlightcad/cad-data@main/"
@@ -32,6 +33,32 @@ import { AcApQuitCmd } from './commands'
 import FileUpload from './components/FileUpload.vue'
 import { initializeLocale } from './locale'
 import { store } from './store'
+
+const parseOpenMode = (mode: string | null): AcEdOpenMode => {
+  if (!mode) {
+    return AcEdOpenMode.Read
+  }
+
+  switch (mode.trim().toLowerCase()) {
+    case '0':
+    case 'read':
+    case 'r':
+      return AcEdOpenMode.Read
+    case '4':
+    case 'review':
+      return AcEdOpenMode.Review
+    case '8':
+    case 'write':
+    case 'w':
+    case 'edit':
+      return AcEdOpenMode.Write
+    default:
+      return AcEdOpenMode.Read
+  }
+}
+
+const queryParams = new URLSearchParams(window.location.search)
+const queryFileUrl = queryParams.get('url')?.trim() || undefined
 
 const initialize = () => {
   initializeLocale()
@@ -57,7 +84,7 @@ const initialize = () => {
 // AcApSettingManager.instance.isShowStats = false
 // AcApSettingManager.instance.isShowCoordinate = false
 
-const selectedMode = ref<AcEdOpenMode>(AcEdOpenMode.Read)
+const selectedMode = ref<AcEdOpenMode>(parseOpenMode(queryParams.get('mode')))
 
 // Handle file selection from upload component
 const handleFileSelect = (file: File, mode: AcEdOpenMode) => {
