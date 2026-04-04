@@ -1,0 +1,10 @@
+node_modules
+.nx
+dist
+public
+.git
+.github
+.gitlab-ci.yml
+.changeset
+*.md
+LICENSE
