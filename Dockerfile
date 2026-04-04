@@ -11,11 +11,9 @@ RUN apt-get update && apt-get install -y curl && \
 WORKDIR /app
 
 # 复制依赖文件并安装
-# 注意：nx 依赖于这些文件
 COPY package.json bun.lock ./
-COPY packages/packages.json ./packages/
-# 由于 nx monorepo 结构，拷贝所有 package.json 可能比较繁琐，直接全拷也可以，但为了层缓存推荐只拷 package 相关
-# 简单起见，先全量拷贝进行构建
+
+# 全量拷贝进行构建 (依赖 .dockerignore 过滤)
 COPY . .
 
 # 安装依赖
