@@ -21,7 +21,8 @@ RUN bun install --frozen-lockfile
 
 # 构建项目
 # 这里的构建流程参考了 .github/workflows/ci.yml
-RUN bun run build
+# 禁用 Nx Daemon 并设置内存限制，限制并行数以防止在 CI 环境中卡死
+RUN NX_DAEMON=false NODE_OPTIONS="--max-old-space-size=4096" bun run build --parallel=2
 RUN bun run doc
 RUN bun run pre-serve
 
