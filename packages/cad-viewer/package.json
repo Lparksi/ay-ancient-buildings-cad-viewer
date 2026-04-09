@@ -56,7 +56,7 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
-    "lodash-es": "4.17.23",
+    "lodash-es": "4.18.1",
     "three": "^0.183.2",
     "vue-pick-colors": "^1.8.0"
   },
